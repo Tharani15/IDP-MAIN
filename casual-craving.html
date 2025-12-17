@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Casual Craving - Gastro Pulse</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">GP</div>
+                    <span class="logo-text">Gastro Pulse</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li class="auth-links">
+                        <a href="auth.html" id="loginLink">Login</a>
+                        <a href="auth.html" id="signupLink">Sign Up</a>
+                        <a href="#" id="logoutLink" style="display: none;">Logout</a>
+                    </li>
+                    <li class="user-info" id="userInfo" style="display: none;">
+                        <span id="userName"></span>
+                    </li>
+                    <li class="cart-icon">
+                        <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Casual Craving</h1>
+            <p>Satisfy your cravings with our delicious vegetarian and non-vegetarian options</p>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <section class="page-content">
+        <div class="container">
+            <div class="category-nav">
+                <a href="#" class="category-btn active" data-category="breakfast">Breakfast</a>
+                <a href="#" class="category-btn" data-category="lunch">Lunch</a>
+                <a href="#" class="category-btn" data-category="dinner">Dinner</a>
+                <a href="#" class="category-btn" data-category="dessert">Dessert</a>
+                <a href="#" class="category-btn" data-category="juice">Juice</a>
+                <a href="#" class="category-btn" data-category="soup">Soup</a>
+            </div>
+
+            <!-- Food Type Selection -->
+            <div class="food-type-nav" id="foodTypeNav">
+                <div class="category-nav">
+                    <a href="#" class="category-btn active" data-type="veg">Vegetarian</a>
+                    <a href="#" class="category-btn" data-type="nonveg">Non-Vegetarian</a>
+                </div>
+            </div>
+
+            <!-- Food Items Grid -->
+            <div class="card-grid" id="foodItemsGrid">
+                <!-- Food items will be populated here -->
+            </div>
+
+            <!-- Company Selection Modal -->
+            <div class="modal" id="companyModal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="selectedFoodName">Select Company</h3>
+                        <span class="close" id="closeModal">&times;</span>
+                    </div>
+                    <div class="modal-body" id="companyList">
+                        <!-- Companies will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">GP</div>
+                        <span class="logo-text">Gastro Pulse</span>
+                    </div>
+                    <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="health-centric.html">Health Centric</a></li>
+                        <li><a href="nutritional.html">Nutritional</a></li>
+                        <li><a href="join-us.html">Join Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentCategory = 'breakfast';
+            let currentType = 'veg';
+            let selectedFood = null;
+
+            // Initialize
+            updateUI();
+            loadFoodItems();
+
+            // Category navigation
+            document.querySelectorAll('.category-btn[data-category]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Update active category
+                    document.querySelectorAll('.category-btn[data-category]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    currentCategory = btn.dataset.category;
+                    
+                    // Show/hide food type navigation
+                    const foodTypeNav = document.getElementById('foodTypeNav');
+                    if (currentCategory === 'dessert' || currentCategory === 'juice' || currentCategory === 'soup') {
+                        foodTypeNav.style.display = 'none';
+                        currentType = 'all';
+                    } else {
+                        foodTypeNav.style.display = 'block';
+                        currentType = 'veg';
+                        document.querySelectorAll('.category-btn[data-type]').forEach(b => b.classList.remove('active'));
+                        document.querySelector('.category-btn[data-type="veg"]').classList.add('active');
+                    }
+                    
+                    loadFoodItems();
+                });
+            });
+
+            // Food type navigation
+            document.querySelectorAll('.category-btn[data-type]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    document.querySelectorAll('.category-btn[data-type]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    currentType = btn.dataset.type;
+                    loadFoodItems();
+                });
+            });
+
+            // Modal functionality
+            const modal = document.getElementById('companyModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            function loadFoodItems() {
+                const grid = document.getElementById('foodItemsGrid');
+                let items = [];
+
+                if (currentCategory === 'dessert' || currentCategory === 'juice' || currentCategory === 'soup') {
+                    items = window.GastroPulse.sampleData.foodItems[currentCategory] || [];
+                } else {
+                    items = window.GastroPulse.sampleData.foodItems[currentCategory]?.[currentType] || [];
+                }
+
+                grid.innerHTML = items.map(item => `
+                    <div class="card">
+                        <div class="card-image">
+                        <img src="${item.image}" alt="${item.name}">
+                        </div>
+
+                        <div class="card-content">
+                            <h3 class="card-title">${item.name}</h3>
+                            <p class="card-description">${item.description}</p>
+                            <div class="card-price">${window.GastroPulse.formatPrice(item.price)}</div>
+                            <button class="btn btn-primary" onclick="selectFood('${item.id}', '${item.name}', ${item.price}, '${item.description}')">
+                                Select Company
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            window.selectFood = function(id, name, price, description) {
+                selectedFood = { id, name, price, description };
+                document.getElementById('selectedFoodName').textContent = `${name} - Select Company`;
+                
+                const companyList = document.getElementById('companyList');
+                companyList.innerHTML = window.GastroPulse.sampleData.companies.map(company => `
+                    <div class="company-card">
+                        <div class="company-info">
+                            <h4>${company.name}</h4>
+                            <div class="company-details">
+                                <div class="card-rating">
+                                    <span class="stars">${'★'.repeat(Math.floor(company.rating))}</span>
+                                    <span>${company.rating}</span>
+                                </div>
+                                <p><i class="fas fa-clock"></i> ${company.deliveryTime}</p>
+                                <p><i class="fas fa-map-marker-alt"></i> ${company.location}</p>
+                            </div>
+                            <div class="company-price">
+                                <span class="card-price">${window.GastroPulse.formatPrice(price)}</span>
+                                <button class="btn btn-primary" onclick="addToCartFromCompany('${company.id}', '${company.name}')">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                modal.style.display = 'block';
+            };
+
+            window.addToCartFromCompany = function(companyId, companyName) {
+                if (!selectedFood) return;
+
+                const cartItem = {
+                    id: `${selectedFood.id}_${companyId}`,
+                    name: selectedFood.name,
+                    price: selectedFood.price,
+                    description: selectedFood.description,
+                    company: companyName,
+                    category: currentCategory,
+                    type: currentType
+                };
+
+                window.GastroPulse.addToCart(cartItem);
+                modal.style.display = 'none';
+            };
+
+            function updateUI() {
+                if (window.GastroPulse) {
+                    // Update auth UI
+                    const currentUser = window.GastroPulse.currentUser();
+                    const loginLink = document.getElementById('loginLink');
+                    const signupLink = document.getElementById('signupLink');
+                    const logoutLink = document.getElementById('logoutLink');
+                    const userInfo = document.getElementById('userInfo');
+                    const userName = document.getElementById('userName');
+                    
+                    if (currentUser) {
+                        loginLink.style.display = 'none';
+                        signupLink.style.display = 'none';
+                        logoutLink.style.display = 'inline-block';
+                        userInfo.style.display = 'inline-block';
+                        userName.textContent = `Hello, ${currentUser.name}`;
+                    }
+
+                    // Update cart count
+                    const cartCount = document.getElementById('cartCount');
+                    cartCount.textContent = window.GastroPulse.getCartItemCount();
+
+                    // Logout functionality
+                    logoutLink.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.GastroPulse.logout();
+                    });
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .food-type-nav {
+            margin: 2rem 0;
+        }
+
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #2d5a27;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .company-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #eee;
+        }
+
+        .company-info h4 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+        }
+
+        .company-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .company-details p {
+            margin: 0;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .company-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+  .card-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    display: block;
+}
+
+
+        @media (max-width: 768px) {
+            .company-price {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+        }
+    </style>
+</body>
+
+</html>

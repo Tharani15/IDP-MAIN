@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Payment - Gastro Pulse</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">GP</div>
+                    <span class="logo-text">Gastro Pulse</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li class="user-info" id="userInfo">
+                        <span id="userName"></span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Secure Payment</h1>
+            <p>Complete your order with our secure payment system</p>
+        </div>
+    </section>
+
+    <!-- Payment Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="payment-container">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="order-items" id="orderItems">
+                        <!-- Order items will be populated here -->
+                    </div>
+                    <div class="order-totals" id="orderTotals">
+                        <!-- Order totals will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <div class="payment-form">
+                    <h3>Payment Details</h3>
+                    
+                    <!-- Delivery Address -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-map-marker-alt"></i> Delivery Address</h4>
+                        <div class="address-card" id="deliveryAddress">
+                            <!-- Address will be populated here -->
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="editAddress()">Edit Address</button>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-credit-card"></i> Payment Method</h4>
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <div class="method-content">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Credit/Debit Card</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="upi">
+                                <div class="method-content">
+                                    <i class="fab fa-google-pay"></i>
+                                    <span>UPI Payment</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="wallet">
+                                <div class="method-content">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>Digital Wallet</span>
+                                </div>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="cod">
+                                <div class="method-content">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Cash on Delivery</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Card Details Form -->
+                    <div class="form-section" id="cardDetails">
+                        <h4><i class="fas fa-lock"></i> Card Details</h4>
+                        <form id="cardForm">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiryDate">Expiry Date</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardName">Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="John Doe" required>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- UPI Details Form -->
+                    <div class="form-section" id="upiDetails" style="display: none;">
+                        <h4><i class="fab fa-google-pay"></i> UPI Payment</h4>
+                        <div class="form-group">
+                            <label for="upiId">UPI ID</label>
+                            <input type="text" id="upiId" placeholder="yourname@paytm" required>
+                        </div>
+                        <div class="upi-apps">
+                            <button type="button" class="upi-app" onclick="selectUpiApp('googlepay')">
+                                <i class="fab fa-google-pay"></i>
+                                Google Pay
+                            </button>
+                            <button type="button" class="upi-app" onclick="selectUpiApp('phonepe')">
+                                <i class="fas fa-mobile-alt"></i>
+                                PhonePe
+                            </button>
+                            <button type="button" class="upi-app" onclick="selectUpiApp('paytm')">
+                                <i class="fas fa-wallet"></i>
+                                Paytm
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Wallet Details Form -->
+                    <div class="form-section" id="walletDetails" style="display: none;">
+                        <h4><i class="fas fa-wallet"></i> Digital Wallet</h4>
+                        <div class="wallet-options">
+                            <label class="wallet-option">
+                                <input type="radio" name="walletType" value="paytm">
+                                <div class="wallet-content">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>Paytm Wallet</span>
+                                </div>
+                            </label>
+                            <label class="wallet-option">
+                                <input type="radio" name="walletType" value="mobikwik">
+                                <div class="wallet-content">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>MobiKwik</span>
+                                </div>
+                            </label>
+                            <label class="wallet-option">
+                                <input type="radio" name="walletType" value="freecharge">
+                                <div class="wallet-content">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>FreeCharge</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- COD Details -->
+                    <div class="form-section" id="codDetails" style="display: none;">
+                        <h4><i class="fas fa-money-bill-wave"></i> Cash on Delivery</h4>
+                        <div class="cod-info">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <strong>Cash on Delivery</strong>
+                                    <p>Pay with cash when your order is delivered. Please keep exact change ready.</p>
+                                    <p><strong>COD charges:</strong> ₹20 (for orders below ₹500)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Special Instructions -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-sticky-note"></i> Special Instructions (Optional)</h4>
+                        <textarea id="specialInstructions" placeholder="Any special instructions for delivery..." rows="3"></textarea>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <div class="payment-actions">
+                        <button class="btn btn-secondary" onclick="goBackToCart()">Back to Cart</button>
+                        <button class="btn btn-primary btn-large" onclick="placeOrder()" id="placeOrderBtn">
+                            <i class="fas fa-lock"></i>
+                            Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address Edit Modal -->
+            <div class="modal" id="addressModal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Edit Delivery Address</h3>
+                        <span class="close" onclick="closeAddressModal()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addressForm">
+                            <div class="form-group">
+                                <label for="fullAddress">Complete Address</label>
+                                <textarea id="fullAddress" rows="4" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="landmark">Landmark</label>
+                                    <input type="text" id="landmark">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pincode">Pincode</label>
+                                    <input type="text" id="pincode" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactNumber">Contact Number</label>
+                                <input type="tel" id="contactNumber" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="closeAddressModal()">Cancel</button>
+                        <button class="btn btn-primary" onclick="saveAddress()">Save Address</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">GP</div>
+                        <span class="logo-text">Gastro Pulse</span>
+                    </div>
+                    <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>
+        let checkoutData = null;
+        let selectedPaymentMethod = 'card';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            const currentUser = window.GastroPulse.currentUser();
+            if (!currentUser) {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            // Load checkout data
+            checkoutData = JSON.parse(localStorage.getItem('gastropulse_checkout') || 'null');
+            if (!checkoutData) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            updateUI();
+            loadOrderSummary();
+            loadDeliveryAddress();
+            setupPaymentMethodHandlers();
+            setupCardFormatting();
+        });
+
+        function loadOrderSummary() {
+            const orderItemsContainer = document.getElementById('orderItems');
+            const orderTotalsContainer = document.getElementById('orderTotals');
+
+            // Render order items
+            orderItemsContainer.innerHTML = checkoutData.items.map(item => `
+                <div class="order-item">
+                    <div class="item-info">
+                        <h5>${item.name}</h5>
+                        <p>${item.company || 'Gastro Pulse Kitchen'}</p>
+                    </div>
+                    <div class="item-quantity">×${item.quantity}</div>
+                    <div class="item-price">${window.GastroPulse.formatPrice(item.price * item.quantity)}</div>
+                </div>
+            `).join('');
+
+            // Render order totals
+            orderTotalsContainer.innerHTML = `
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span>${window.GastroPulse.formatPrice(checkoutData.subtotal)}</span>
+                </div>
+                <div class="total-row">
+                    <span>Delivery Fee:</span>
+                    <span>${window.GastroPulse.formatPrice(checkoutData.deliveryFee)}</span>
+                </div>
+                <div class="total-row">
+                    <span>GST (5%):</span>
+                    <span>${window.GastroPulse.formatPrice(checkoutData.gst)}</span>
+                </div>
+                ${checkoutData.discount > 0 ? `
+                <div class="total-row discount-row">
+                    <span>Discount ${checkoutData.promoCode ? `(${checkoutData.promoCode})` : ''}:</span>
+                    <span>-${window.GastroPulse.formatPrice(checkoutData.discount)}</span>
+                </div>
+                ` : ''}
+                <div class="total-row final-total">
+                    <span>Total Amount:</span>
+                    <span>${window.GastroPulse.formatPrice(checkoutData.total)}</span>
+                </div>
+            `;
+        }
+
+        function loadDeliveryAddress() {
+            const currentUser = window.GastroPulse.currentUser();
+            const addressContainer = document.getElementById('deliveryAddress');
+            
+            addressContainer.innerHTML = `
+                <div class="address-info">
+                    <h5>${currentUser.name}</h5>
+                    <p>${currentUser.address}</p>
+                    <p><i class="fas fa-phone"></i> ${currentUser.phone}</p>
+                </div>
+            `;
+        }
+
+        function setupPaymentMethodHandlers() {
+            document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    selectedPaymentMethod = this.value;
+                    
+                    // Hide all payment detail sections
+                    document.getElementById('cardDetails').style.display = 'none';
+                    document.getElementById('upiDetails').style.display = 'none';
+                    document.getElementById('walletDetails').style.display = 'none';
+                    document.getElementById('codDetails').style.display = 'none';
+                    
+                    // Show selected payment method details
+                    if (this.value === 'card') {
+                        document.getElementById('cardDetails').style.display = 'block';
+                    } else if (this.value === 'upi') {
+                        document.getElementById('upiDetails').style.display = 'block';
+                    } else if (this.value === 'wallet') {
+                        document.getElementById('walletDetails').style.display = 'block';
+                    } else if (this.value === 'cod') {
+                        document.getElementById('codDetails').style.display = 'block';
+                    }
+                    
+                    updatePlaceOrderButton();
+                });
+            });
+        }
+
+        function setupCardFormatting() {
+            // Format card number
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+                let formattedValue = value.replace(/(.{4})/g, '$1 ').trim();
+                e.target.value = formattedValue;
+            });
+
+            // Format expiry date
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                }
+                e.target.value = value;
+            });
+
+            // Format CVV
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+        }
+
+        function updatePlaceOrderButton() {
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            const codCharges = selectedPaymentMethod === 'cod' && checkoutData.total < 500 ? 20 : 0;
+            const finalTotal = checkoutData.total + codCharges;
+            
+            placeOrderBtn.innerHTML = `
+                <i class="fas fa-lock"></i>
+                Pay ${window.GastroPulse.formatPrice(finalTotal)}
+            `;
+        }
+
+        function editAddress() {
+            const currentUser = window.GastroPulse.currentUser();
+            document.getElementById('fullAddress').value = currentUser.address;
+            document.getElementById('contactNumber').value = currentUser.phone;
+            document.getElementById('addressModal').style.display = 'block';
+        }
+
+        function closeAddressModal() {
+            document.getElementById('addressModal').style.display = 'none';
+        }
+
+        function saveAddress() {
+            const fullAddress = document.getElementById('fullAddress').value;
+            const landmark = document.getElementById('landmark').value;
+            const pincode = document.getElementById('pincode').value;
+            const contactNumber = document.getElementById('contactNumber').value;
+
+            if (!fullAddress || !pincode || !contactNumber) {
+                window.GastroPulse.showAlert('Please fill all required fields.', 'error');
+                return;
+            }
+
+            // Update user data
+            const currentUser = window.GastroPulse.currentUser();
+            currentUser.address = fullAddress + (landmark ? `, ${landmark}` : '') + `, ${pincode}`;
+            currentUser.phone = contactNumber;
+            
+            // Save updated user data
+            localStorage.setItem('gastropulse_user', JSON.stringify(currentUser));
+            
+            // Reload delivery address
+            loadDeliveryAddress();
+            closeAddressModal();
+            window.GastroPulse.showAlert('Address updated successfully!', 'success');
+        }
+
+        function selectUpiApp(app) {
+            document.querySelectorAll('.upi-app').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.upi-app').classList.add('active');
+        }
+
+        function placeOrder() {
+            // Validate payment method
+            if (!validatePaymentMethod()) {
+                return;
+            }
+
+            // Show loading state
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            const originalText = placeOrderBtn.innerHTML;
+            placeOrderBtn.innerHTML = '<div class="loading"></div> Processing...';
+            placeOrderBtn.disabled = true;
+
+            // Simulate payment processing
+            setTimeout(() => {
+                processOrder();
+            }, 2000);
+        }
+
+        function validatePaymentMethod() {
+            if (selectedPaymentMethod === 'card') {
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('cardName').value;
+
+                if (!cardNumber || cardNumber.length < 16) {
+                    window.GastroPulse.showAlert('Please enter a valid card number.', 'error');
+                    return false;
+                }
+                if (!expiryDate || expiryDate.length < 5) {
+                    window.GastroPulse.showAlert('Please enter a valid expiry date.', 'error');
+                    return false;
+                }
+                if (!cvv || cvv.length < 3) {
+                    window.GastroPulse.showAlert('Please enter a valid CVV.', 'error');
+                    return false;
+                }
+                if (!cardName) {
+                    window.GastroPulse.showAlert('Please enter cardholder name.', 'error');
+                    return false;
+                }
+            } else if (selectedPaymentMethod === 'upi') {
+                const upiId = document.getElementById('upiId').value;
+                if (!upiId || !upiId.includes('@')) {
+                    window.GastroPulse.showAlert('Please enter a valid UPI ID.', 'error');
+                    return false;
+                }
+            } else if (selectedPaymentMethod === 'wallet') {
+                const selectedWallet = document.querySelector('input[name="walletType"]:checked');
+                if (!selectedWallet) {
+                    window.GastroPulse.showAlert('Please select a wallet.', 'error');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function processOrder() {
+            const currentUser = window.GastroPulse.currentUser();
+            const codCharges = selectedPaymentMethod === 'cod' && checkoutData.total < 500 ? 20 : 0;
+            
+            const orderData = {
+                orderId: 'GP' + Date.now(),
+                userId: currentUser.id,
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                userPhone: currentUser.phone,
+                deliveryAddress: currentUser.address,
+                items: checkoutData.items,
+                subtotal: checkoutData.subtotal,
+                deliveryFee: checkoutData.deliveryFee,
+                gst: checkoutData.gst,
+                discount: checkoutData.discount,
+                codCharges: codCharges,
+                total: checkoutData.total + codCharges,
+                paymentMethod: selectedPaymentMethod,
+                specialInstructions: document.getElementById('specialInstructions').value,
+                orderDate: new Date().toISOString(),
+                status: 'confirmed',
+                estimatedDelivery: new Date(Date.now() + 45 * 60000).toISOString() // 45 minutes from now
+            };
+
+            // Save order
+            const orders = JSON.parse(localStorage.getItem('gastropulse_orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('gastropulse_orders', JSON.stringify(orders));
+
+            // Clear cart and checkout data
+            localStorage.removeItem('gastropulse_cart');
+            localStorage.removeItem('gastropulse_checkout');
+
+            // Show success message and redirect
+            window.GastroPulse.showAlert('Order placed successfully!', 'success');
+            
+            setTimeout(() => {
+                window.location.href = `order-success.html?orderId=${orderData.orderId}`;
+            }, 1500);
+        }
+
+        function goBackToCart() {
+            window.location.href = 'cart.html';
+        }
+
+        function updateUI() {
+            const currentUser = window.GastroPulse.currentUser();
+            const userName = document.getElementById('userName');
+            if (userName) {
+                userName.textContent = `Hello, ${currentUser.name}`;
+            }
+        }
+
+        // Initialize
+        updatePlaceOrderButton();
+    </script>
+
+    <style>
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h3 {
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h5 {
+            color: #2d5a27;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .item-quantity {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: #ff7f50;
+            font-weight: bold;
+        }
+
+        .order-totals {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f8f9fa;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .discount-row {
+            color: #28a745;
+        }
+
+        .final-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d5a27;
+            border-top: 1px solid #2d5a27;
+            padding-top: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .payment-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .payment-form h3 {
+            color: #2d5a27;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h4 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .address-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .address-info h5 {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+        }
+
+        .address-info p {
+            color: #666;
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .payment-method {
+            cursor: pointer;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: #ff7f50;
+        }
+
+        .payment-method input[type="radio"] {
+            display: none;
+        }
+
+        .payment-method input[type="radio"]:checked + .method-content {
+            color: #ff7f50;
+        }
+
+        .payment-method input[type="radio"]:checked {
+            border-color: #ff7f50;
+            background: #fff5f3;
+        }
+
+        .method-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+        }
+
+        .method-content i {
+            font-size: 1.2rem;
+        }
+
+        .upi-apps {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .upi-app {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .upi-app:hover,
+        .upi-app.active {
+            border-color: #ff7f50;
+            background: #fff5f3;
+            color: #ff7f50;
+        }
+
+        .wallet-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .wallet-option {
+            cursor: pointer;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .wallet-option:hover {
+            border-color: #ff7f50;
+        }
+
+        .wallet-option input[type="radio"] {
+            display: none;
+        }
+
+        .wallet-option input[type="radio"]:checked + .wallet-content {
+            color: #ff7f50;
+        }
+
+        .wallet-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .cod-info {
+            margin-top: 1rem;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #2d5a27;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .upi-apps {
+                flex-direction: column;
+            }
+
+            .payment-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+
+</html>

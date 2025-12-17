@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Shopping Cart - Gastro Pulse</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">GP</div>
+                    <span class="logo-text">Gastro Pulse</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li class="auth-links">
+                        <a href="auth.html" id="loginLink">Login</a>
+                        <a href="auth.html" id="signupLink">Sign Up</a>
+                        <a href="#" id="logoutLink" style="display: none;">Logout</a>
+                    </li>
+                    <li class="user-info" id="userInfo" style="display: none;">
+                        <span id="userName"></span>
+                    </li>
+                    <li class="cart-icon">
+                        <a href="cart.html" class="active"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            <p>Review your selected items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="page-content">
+        <div class="container">
+            <div class="cart-container">
+                <!-- Cart Items -->
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be populated here -->
+                </div>
+
+                <!-- Empty Cart Message -->
+                <div class="empty-cart" id="emptyCart" style="display: none;">
+                    <div class="empty-cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some delicious items to your cart to get started!</p>
+                    <div class="empty-cart-actions">
+                        <a href="casual-craving.html" class="btn btn-primary">Browse Casual Craving</a>
+                        <a href="health-centric.html" class="btn btn-outline">Health Centric Meals</a>
+                        <a href="nutritional.html" class="btn btn-outline">Nutritional Plans</a>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <h3>Order Summary</h3>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee:</span>
+                            <span id="deliveryFee">₹40.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>GST (5%):</span>
+                            <span id="gst">₹0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Discount:</span>
+                            <span id="discount" class="discount-amount">-₹0.00</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>Total:</span>
+                            <span id="total">₹0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="promo-code">
+                        <input type="text" id="promoInput" placeholder="Enter promo code">
+                        <button class="btn btn-outline" onclick="applyPromoCode()">Apply</button>
+                    </div>
+                    
+                    <div class="cart-actions">
+                        <button class="btn btn-secondary" onclick="clearCart()">Clear Cart</button>
+                        <button class="btn btn-primary" onclick="proceedToCheckout()" id="checkoutBtn">
+                            Proceed to Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">GP</div>
+                        <span class="logo-text">Gastro Pulse</span>
+                    </div>
+                    <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="casual-craving.html">Casual Craving</a></li>
+                        <li><a href="health-centric.html">Health Centric</a></li>
+                        <li><a href="nutritional.html">Nutritional</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>
+        let appliedPromoCode = null;
+        const promoCodes = {
+            'WELCOME10': { discount: 10, type: 'percentage', description: '10% off on first order' },
+            'SAVE50': { discount: 50, type: 'fixed', description: '₹50 off on orders above ₹300' },
+            'HEALTH20': { discount: 20, type: 'percentage', description: '20% off on health meals' },
+            'NEWUSER': { discount: 15, type: 'percentage', description: '15% off for new users' }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            loadCartItems();
+        });
+
+        function loadCartItems() {
+            const cart = window.GastroPulse.cart();
+            const cartItemsContainer = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartSummary = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                cartItemsContainer.style.display = 'none';
+                cartSummary.style.display = 'none';
+                emptyCart.style.display = 'block';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            cartItemsContainer.style.display = 'block';
+            cartSummary.style.display = 'block';
+
+            // Render cart items
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item" data-id="${item.id}">
+                    <div class="cart-item-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="cart-item-details">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-description">${item.description}</p>
+                        ${item.company ? `<p class="cart-item-company"><i class="fas fa-store"></i> ${item.company}</p>` : ''}
+                        <div class="cart-item-price">${window.GastroPulse.formatPrice(item.price)}</div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateItemQuantity('${item.id}', ${item.quantity - 1})">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateItemQuantity('${item.id}', ${item.quantity + 1})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="item-total">${window.GastroPulse.formatPrice(item.price * item.quantity)}</div>
+                        <button class="remove-btn" onclick="removeItem('${item.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update summary
+            updateCartSummary();
+        }
+
+        function updateItemQuantity(itemId, newQuantity) {
+            window.GastroPulse.updateQuantity(itemId, newQuantity);
+            loadCartItems();
+        }
+
+        function removeItem(itemId) {
+            window.GastroPulse.removeFromCart(itemId);
+            loadCartItems();
+        }
+
+        function clearCart() {
+            if (confirm('Are you sure you want to clear your cart?')) {
+                // Clear cart
+                localStorage.removeItem('gastropulse_cart');
+                window.GastroPulse.cart().length = 0;
+                loadCartItems();
+                updateUI();
+                window.GastroPulse.showAlert('Cart cleared successfully!', 'info');
+            }
+        }
+
+        function updateCartSummary() {
+            const cart = window.GastroPulse.cart();
+            const subtotal = window.GastroPulse.getCartTotal();
+            const deliveryFee = subtotal > 200 ? 0 : 40; // Free delivery above ₹200
+            const gstRate = 0.05; // 5% GST
+            const gst = subtotal * gstRate;
+            
+            let discountAmount = 0;
+            if (appliedPromoCode) {
+                const promo = promoCodes[appliedPromoCode];
+                if (promo.type === 'percentage') {
+                    discountAmount = subtotal * (promo.discount / 100);
+                } else {
+                    discountAmount = promo.discount;
+                }
+            }
+            
+            const total = subtotal + deliveryFee + gst - discountAmount;
+
+            // Update UI
+            document.getElementById('subtotal').textContent = window.GastroPulse.formatPrice(subtotal);
+            document.getElementById('deliveryFee').textContent = window.GastroPulse.formatPrice(deliveryFee);
+            document.getElementById('gst').textContent = window.GastroPulse.formatPrice(gst);
+            document.getElementById('discount').textContent = `-${window.GastroPulse.formatPrice(discountAmount)}`;
+            document.getElementById('total').textContent = window.GastroPulse.formatPrice(total);
+
+            // Show/hide delivery fee message
+            const deliveryFeeElement = document.getElementById('deliveryFee');
+            if (deliveryFee === 0) {
+                deliveryFeeElement.innerHTML = '<s>₹40.00</s> <span class="free-delivery">FREE</span>';
+            }
+        }
+
+        function applyPromoCode() {
+            const promoInput = document.getElementById('promoInput');
+            const code = promoInput.value.trim().toUpperCase();
+            
+            if (!code) {
+                window.GastroPulse.showAlert('Please enter a promo code.', 'error');
+                return;
+            }
+            
+            if (promoCodes[code]) {
+                const subtotal = window.GastroPulse.getCartTotal();
+                const promo = promoCodes[code];
+                
+                // Check minimum order requirements
+                if (code === 'SAVE50' && subtotal < 300) {
+                    window.GastroPulse.showAlert('This promo code requires a minimum order of ₹300.', 'error');
+                    return;
+                }
+                
+                appliedPromoCode = code;
+                updateCartSummary();
+                window.GastroPulse.showAlert(`Promo code applied! ${promo.description}`, 'success');
+                promoInput.value = '';
+                promoInput.disabled = true;
+                
+                // Change button to remove promo
+                const applyBtn = promoInput.nextElementSibling;
+                applyBtn.textContent = 'Remove';
+                applyBtn.onclick = removePromoCode;
+            } else {
+                window.GastroPulse.showAlert('Invalid promo code.', 'error');
+            }
+        }
+
+        function removePromoCode() {
+            appliedPromoCode = null;
+            updateCartSummary();
+            
+            const promoInput = document.getElementById('promoInput');
+            promoInput.disabled = false;
+            promoInput.value = '';
+            
+            const applyBtn = promoInput.nextElementSibling;
+            applyBtn.textContent = 'Apply';
+            applyBtn.onclick = applyPromoCode;
+            
+            window.GastroPulse.showAlert('Promo code removed.', 'info');
+        }
+
+        function proceedToCheckout() {
+            const currentUser = window.GastroPulse.currentUser();
+            
+            if (!currentUser) {
+                window.GastroPulse.showAlert('Please login to proceed with checkout.', 'error');
+                setTimeout(() => {
+                    window.location.href = 'auth.html';
+                }, 2000);
+                return;
+            }
+            
+            const cart = window.GastroPulse.cart();
+            if (cart.length === 0) {
+                window.GastroPulse.showAlert('Your cart is empty!', 'error');
+                return;
+            }
+            
+            // Store checkout data
+            const checkoutData = {
+                items: cart,
+                subtotal: window.GastroPulse.getCartTotal(),
+                deliveryFee: window.GastroPulse.getCartTotal() > 200 ? 0 : 40,
+                gst: window.GastroPulse.getCartTotal() * 0.05,
+                discount: appliedPromoCode ? calculateDiscount() : 0,
+                promoCode: appliedPromoCode,
+                total: calculateTotal()
+            };
+            
+            localStorage.setItem('gastropulse_checkout', JSON.stringify(checkoutData));
+            window.location.href = 'payment.html';
+        }
+
+        function calculateDiscount() {
+            if (!appliedPromoCode) return 0;
+            
+            const promo = promoCodes[appliedPromoCode];
+            const subtotal = window.GastroPulse.getCartTotal();
+            
+            if (promo.type === 'percentage') {
+                return subtotal * (promo.discount / 100);
+            } else {
+                return promo.discount;
+            }
+        }
+
+        function calculateTotal() {
+            const subtotal = window.GastroPulse.getCartTotal();
+            const deliveryFee = subtotal > 200 ? 0 : 40;
+            const gst = subtotal * 0.05;
+            const discount = calculateDiscount();
+            
+            return subtotal + deliveryFee + gst - discount;
+        }
+
+        function updateUI() {
+            if (window.GastroPulse) {
+                const currentUser = window.GastroPulse.currentUser();
+                const loginLink = document.getElementById('loginLink');
+                const signupLink = document.getElementById('signupLink');
+                const logoutLink = document.getElementById('logoutLink');
+                const userInfo = document.getElementById('userInfo');
+                const userName = document.getElementById('userName');
+                
+                if (currentUser) {
+                    loginLink.style.display = 'none';
+                    signupLink.style.display = 'none';
+                    logoutLink.style.display = 'inline-block';
+                    userInfo.style.display = 'inline-block';
+                    userName.textContent = `Hello, ${currentUser.name}`;
+                }
+
+                const cartCount = document.getElementById('cartCount');
+                cartCount.textContent = window.GastroPulse.getCartItemCount();
+
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.GastroPulse.logout();
+                });
+            }
+        }
+    </script>
+
+    <style>
+        .cart-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff7f50, #ff6347);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            color: #2d5a27;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .cart-item-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-company {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-company i {
+            color: #ff7f50;
+        }
+
+        .cart-item-price {
+            color: #ff7f50;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 25px;
+            padding: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #ff7f50;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .quantity-btn:hover {
+            background: #ff6347;
+        }
+
+        .quantity {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: #2d5a27;
+        }
+
+        .item-total {
+            font-weight: bold;
+            color: #2d5a27;
+            font-size: 1.1rem;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .empty-cart-icon {
+            width: 120px;
+            height: 120px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            color: #ccc;
+        }
+
+        .empty-cart h3 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .empty-cart p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .empty-cart-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .cart-summary h3 {
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .summary-details {
+            margin-bottom: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .total-row {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d5a27;
+            border-top: 2px solid #2d5a27;
+            margin-top: 1rem;
+            padding-top: 1rem;
+        }
+
+        .discount-amount {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .free-delivery {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .promo-code {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .promo-code input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .promo-code input:focus {
+            outline: none;
+            border-color: #ff7f50;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-item-controls {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .empty-cart-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cart-actions {
+                flex-direction: column;
+            }
+
+            .promo-code {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+
+</html>

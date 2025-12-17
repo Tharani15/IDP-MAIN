@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Health Centric - Gastro Pulse</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">GP</div>
+                    <span class="logo-text">Gastro Pulse</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li class="auth-links">
+                        <a href="auth.html" id="loginLink">Login</a>
+                        <a href="auth.html" id="signupLink">Sign Up</a>
+                        <a href="#" id="logoutLink" style="display: none;">Logout</a>
+                    </li>
+                    <li class="user-info" id="userInfo" style="display: none;">
+                        <span id="userName"></span>
+                    </li>
+                    <li class="cart-icon">
+                        <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Health Centric Meals</h1>
+            <p>Get personalized meal recommendations based on your health conditions</p>
+        </div>
+    </section>
+
+    <!-- Health Assessment -->
+    <section class="page-content">
+        <div class="container">
+            <div class="health-assessment" id="healthAssessment">
+                <div class="form-container">
+                    <h2>Health Assessment</h2>
+                    <p>Please select your health conditions to get personalized meal recommendations:</p>
+                    
+                    <form id="healthForm">
+                        <div class="form-group">
+                            <label>Select Your Health Conditions:</label>
+                            <div class="checkbox-grid" id="healthConditions">
+                                <!-- Health conditions will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additionalInfo">Additional Health Information (Optional):</label>
+                            <textarea id="additionalInfo" name="additionalInfo" rows="4" 
+                                placeholder="Any allergies, dietary restrictions, or other health concerns..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Get Meal Recommendations</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Meal Recommendations -->
+            <div class="meal-recommendations" id="mealRecommendations" style="display: none;">
+                <h2>Recommended Meals for Your Health</h2>
+                <div class="recommendations-info" id="recommendationsInfo">
+                    <!-- Recommendations info will be populated here -->
+                </div>
+                <div class="card-grid" id="recommendedMeals">
+                    <!-- Recommended meals will be populated here -->
+                </div>
+                <div class="text-center" style="margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="resetAssessment()">Take Assessment Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">GP</div>
+                        <span class="logo-text">Gastro Pulse</span>
+                    </div>
+                    <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="casual-craving.html">Casual Craving</a></li>
+                        <li><a href="nutritional.html">Nutritional</a></li>
+                        <li><a href="join-us.html">Join Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            loadHealthConditions();
+            
+            const healthForm = document.getElementById('healthForm');
+            healthForm.addEventListener('submit', handleHealthAssessment);
+        });
+
+        function loadHealthConditions() {
+            const conditionsContainer = document.getElementById('healthConditions');
+            const conditions = window.GastroPulse.sampleData.healthProblems;
+            
+            conditionsContainer.innerHTML = conditions.map(condition => `
+                <label class="checkbox-item">
+                    <input type="checkbox" name="healthConditions" value="${condition.id}">
+                    <span class="checkmark"></span>
+                    <div class="condition-info">
+                        <strong>${condition.name}</strong>
+                        <small>${condition.description}</small>
+                    </div>
+                </label>
+            `).join('');
+        }
+
+        function handleHealthAssessment(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const selectedConditions = formData.getAll('healthConditions');
+            const additionalInfo = formData.get('additionalInfo');
+            
+            if (selectedConditions.length === 0) {
+                window.GastroPulse.showAlert('Please select at least one health condition.', 'error');
+                return;
+            }
+            
+            // Generate recommendations based on selected conditions
+            generateRecommendations(selectedConditions, additionalInfo);
+        }
+
+        function generateRecommendations(conditionIds, additionalInfo) {
+            const conditions = window.GastroPulse.sampleData.healthProblems;
+            const selectedConditions = conditions.filter(c => conditionIds.includes(c.id.toString()));
+            
+            // Generate meal recommendations based on health conditions
+            const recommendations = getHealthBasedMeals(selectedConditions);
+            
+            // Show recommendations
+            document.getElementById('healthAssessment').style.display = 'none';
+            document.getElementById('mealRecommendations').style.display = 'block';
+            
+            // Update recommendations info
+            const infoContainer = document.getElementById('recommendationsInfo');
+            infoContainer.innerHTML = `
+                <div class="recommendations-header">
+                    <h3>Based on your health conditions:</h3>
+                    <div class="selected-conditions">
+                        ${selectedConditions.map(c => `<span class="condition-tag">${c.name}</span>`).join('')}
+                    </div>
+                    <p>We recommend the following meals that are specially curated for your health needs:</p>
+                </div>
+            `;
+            
+            // Update meals grid
+            const mealsContainer = document.getElementById('recommendedMeals');
+            mealsContainer.innerHTML = recommendations.map(meal => `
+                <div class="card">
+                    <div class="card-image">
+                        <img src="${meal.image}" alt="${meal.name}">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${meal.name}</h3>
+                        <p class="card-description">${meal.description}</p>
+                        <div class="health-benefits">
+                            <strong>Health Benefits:</strong>
+                            <ul>
+                                ${meal.benefits.map(benefit => `<li>${benefit}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="card-price">${window.GastroPulse.formatPrice(meal.price)}</div>
+                        <div class="card-rating">
+                            <span class="stars">${'★'.repeat(5)}</span>
+                            <span>4.8</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addHealthMealToCart('${meal.id}', '${meal.name}', ${meal.price}, '${meal.description}')">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getHealthBasedMeals(conditions) {
+            // Sample health-based meals based on conditions
+            const healthMeals = {
+                1: [ // Diabetes
+                    {
+                        id: 'h1',
+                        name: 'Quinoa Vegetable Bowl',
+                        description: 'High fiber quinoa with mixed vegetables and lean protein',
+                        price: 180,
+                        benefits: ['Low glycemic index', 'High fiber content', 'Balanced nutrients'],
+                        image: 'images/quino.jpg'
+                    },
+                    {
+                        id: 'h2',
+                        name: 'Grilled Fish with Steamed Vegetables',
+                        description: 'Omega-3 rich fish with fiber-rich vegetables',
+                        price: 220,
+                        benefits: ['Low carbohydrates', 'High protein', 'Heart healthy'],
+                        image: 'images/grilledfish.jpg'
+                    }
+                ],
+                2: [ // Hypertension
+                    {
+                        id: 'h3',
+                        name: 'DASH Diet Salad Bowl',
+                        description: 'Low sodium salad with fresh vegetables and herbs',
+                        price: 160,
+                        benefits: ['Low sodium', 'Rich in potassium', 'Heart healthy'],
+                        image: 'images/salad.jpg'
+                    },
+                    {
+                        id: 'h4',
+                        name: 'Herb-Crusted Chicken Breast',
+                        description: 'Lean protein with herbs instead of salt',
+                        price: 200,
+                        benefits: ['Low sodium', 'High protein', 'Antioxidant herbs'],
+                        image: 'images/chicken.jpg'
+                    }
+                ],
+                3: [ // Weight Management
+                    {
+                        id: 'h5',
+                        name: 'Protein Power Bowl',
+                        description: 'High protein, low calorie meal with vegetables',
+                        price: 170,
+                        benefits: ['High protein', 'Low calories', 'Metabolism boost'],
+                        image: 'images/protein.jpg'
+                    },
+                    {
+                        id: 'h6',
+                        name: 'Green Smoothie Bowl',
+                        description: 'Nutrient-dense smoothie bowl with superfoods',
+                        price: 140,
+                        benefits: ['Low calories', 'High nutrients', 'Detoxifying'],
+                        image: 'images/smoothie.jpg'
+                    }
+                ],
+                4: [ // Digestive Issues
+                    {
+                        id: 'h7',
+                        name: 'Probiotic Rice Bowl',
+                        description: 'Easy to digest rice with probiotic yogurt',
+                        price: 150,
+                        benefits: ['Easy digestion', 'Probiotic benefits', 'Gut friendly'],
+                        image: 'images/rice.jpg'
+                    },
+                    {
+                        id: 'h8',
+                        name: 'Bone Broth Soup',
+                        description: 'Healing bone broth with gentle vegetables',
+                        price: 120,
+                        benefits: ['Gut healing', 'Easy digestion', 'Anti-inflammatory'],
+                        image: 'images/broth.jpg'
+                    }
+                ],
+                5: [ // Heart Disease
+                    {
+                        id: 'h9',
+                        name: 'Mediterranean Salmon',
+                        description: 'Heart-healthy salmon with olive oil and vegetables',
+                        price: 250,
+                        benefits: ['Omega-3 fatty acids', 'Low saturated fat', 'Heart protective'],
+                        image: 'images/salmon.jpg'
+                    },
+                    {
+                        id: 'h10',
+                        name: 'Avocado Toast with Seeds',
+                        description: 'Whole grain bread with avocado and heart-healthy seeds',
+                        price: 130,
+                        benefits: ['Healthy fats', 'Fiber rich', 'Heart protective'],
+                        image: 'images/toast.jpg'
+                    }
+                ]
+            };
+
+            let recommendations = [];
+            conditions.forEach(condition => {
+                if (healthMeals[condition.id]) {
+                    recommendations = recommendations.concat(healthMeals[condition.id]);
+                }
+            });
+
+            // Remove duplicates and limit to 6 items
+            const uniqueRecommendations = recommendations.filter((meal, index, self) => 
+                index === self.findIndex(m => m.id === meal.id)
+            ).slice(0, 6);
+
+            return uniqueRecommendations;
+        }
+
+        function addHealthMealToCart(id, name, price, description) {
+            const cartItem = {
+                id: `health_${id}`,
+                name: name,
+                price: price,
+                description: description,
+                category: 'health-centric',
+                company: 'Healthy Bites Kitchen'
+            };
+
+            window.GastroPulse.addToCart(cartItem);
+        }
+
+        function resetAssessment() {
+            document.getElementById('healthAssessment').style.display = 'block';
+            document.getElementById('mealRecommendations').style.display = 'none';
+            document.getElementById('healthForm').reset();
+        }
+
+        function updateUI() {
+            if (window.GastroPulse) {
+                const currentUser = window.GastroPulse.currentUser();
+                const loginLink = document.getElementById('loginLink');
+                const signupLink = document.getElementById('signupLink');
+                const logoutLink = document.getElementById('logoutLink');
+                const userInfo = document.getElementById('userInfo');
+                const userName = document.getElementById('userName');
+                
+                if (currentUser) {
+                    loginLink.style.display = 'none';
+                    signupLink.style.display = 'none';
+                    logoutLink.style.display = 'inline-block';
+                    userInfo.style.display = 'inline-block';
+                    userName.textContent = `Hello, ${currentUser.name}`;
+                }
+
+                const cartCount = document.getElementById('cartCount');
+                cartCount.textContent = window.GastroPulse.getCartItemCount();
+
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.GastroPulse.logout();
+                });
+            }
+        }
+    </script>
+
+    <style>
+        .health-assessment {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .condition-info {
+            flex: 1;
+        }
+
+        .condition-info strong {
+            display: block;
+            color: #2d5a27;
+            margin-bottom: 0.25rem;
+        }
+
+        .condition-info small {
+            color: #666;
+        }
+
+        .recommendations-header {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .selected-conditions {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .condition-tag {
+            background: #ff7f50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .health-benefits {
+            margin: 1rem 0;
+        }
+
+        .health-benefits ul {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .health-benefits li {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+        .card-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    display: block;
+}
+
+    </style>
+</body>
+
+</html>

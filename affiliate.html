@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Program - Gastro Pulse</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Page Content Styling */
+        .page-content {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #2d5a27, #367a34);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Centered dual-shade content box */
+        .affiliate-box {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2.5rem;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff7f50, #ffb347);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            color: #fff;
+        }
+
+        .affiliate-box .fa-handshake {
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .affiliate-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .affiliate-box p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .affiliate-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .affiliate-box ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .affiliate-box ul li {
+            margin: 0.8rem 0;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .affiliate-box ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .affiliate-box .btn-primary {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            background-color: #ff4500;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .affiliate-box .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background-color: #e03e00;
+        }
+
+        /* Form styling */
+        .affiliate-form {
+            max-width: 600px;
+            margin: 2rem auto 5rem;
+            padding: 2rem;
+            border-radius: 25px;
+            background: #fff;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            color: #333;
+        }
+
+        .affiliate-form h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2d5a27;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .affiliate-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .affiliate-form input,
+        .affiliate-form select,
+        .affiliate-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid #e1e5e9;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .affiliate-form input:focus,
+        .affiliate-form select:focus,
+        .affiliate-form textarea:focus {
+            outline: none;
+            border-color: #2d5a27;
+        }
+
+        .affiliate-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        /* Success message styling */
+        .success-message {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .success-message h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .success-message p {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .affiliate-box, .affiliate-form {
+                margin: 2rem 1rem;
+                padding: 2rem 1.5rem;
+            }
+
+            .affiliate-box h3 {
+                font-size: 1.6rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .form-actions button {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">GP</div>
+                    <span class="logo-text">Gastro Pulse</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li class="auth-links">
+                        <a href="auth.html" id="loginLink">Login</a>
+                        <a href="auth.html" id="signupLink">Sign Up</a>
+                        <a href="#" id="logoutLink" style="display: none;">Logout</a>
+                    </li>
+                    <li class="user-info" id="userInfo" style="display: none;">
+                        <span id="userName"></span>
+                    </li>
+                    <li class="cart-icon">
+                        <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Affiliate Program</h1>
+            <p>Join the Gastro Pulse Affiliate Program and start earning by promoting healthy, home-cooked meals!</p>
+        </div>
+    </section>
+
+    <!-- Affiliate Box -->
+    <section class="page-content">
+        <div class="affiliate-box" id="affiliateBox">
+            <i class="fas fa-handshake fa-3x"></i>
+            <h3>Become Our Partner</h3>
+            <p>Earn commissions by referring customers to Gastro Pulse. The more people you bring, the more you earn!</p>
+            <h4>Program Benefits:</h4>
+            <ul>
+                <li>Flexible promotion methods</li>
+                <li>Earn up to 10% commission per order</li>
+                <li>Dedicated affiliate dashboard</li>
+                <li>Marketing support and materials</li>
+                <li>Monthly payouts via bank transfer</li>
+                <li>Real-time tracking and analytics</li>
+            </ul>
+            <button class="btn-primary" onclick="showAffiliateForm()">Join as Affiliate Partner</button>
+        </div>
+
+        <!-- Success Message -->
+        <div class="success-message" id="successMessage" style="display: none;">
+            <i class="fas fa-check-circle fa-2x" style="margin-bottom: 1rem;"></i>
+            <h3>Application Submitted Successfully!</h3>
+            <p>Thank you for your interest in our affiliate program. We'll review your application and contact you within 2-3 business days.</p>
+        </div>
+
+        <!-- Affiliate Form -->
+        <div class="affiliate-form" id="affiliateForm" style="display: none;">
+            <h2>Affiliate Partner Application</h2>
+            <form id="affiliateApplicationForm">
+                <label for="affiliateName">Full Name *</label>
+                <input type="text" id="affiliateName" name="name" required placeholder="Enter your full name">
+
+                <label for="affiliateEmail">Email Address *</label>
+                <input type="email" id="affiliateEmail" name="email" required placeholder="Enter your email address">
+
+                <label for="affiliatePhone">Phone Number *</label>
+                <input type="tel" id="affiliatePhone" name="phone" required placeholder="Enter your phone number">
+
+                <label for="affiliatePlatform">Primary Promotion Platform *</label>
+                <select id="affiliatePlatform" name="platform" required>
+                    <option value="">Select your main platform</option>
+                    <option value="social-media">Social Media (Instagram, Facebook, Twitter)</option>
+                    <option value="website-blog">Website / Blog</option>
+                    <option value="youtube">YouTube Channel</option>
+                    <option value="friends-family">Friends & Family Network</option>
+                    <option value="whatsapp">WhatsApp Groups</option>
+                    <option value="other">Other Platform</option>
+                </select>
+
+                <label for="affiliateAudience">Estimated Audience Size</label>
+                <select id="affiliateAudience" name="audience">
+                    <option value="">Select audience size (optional)</option>
+                    <option value="small">Less than 1,000 followers/contacts</option>
+                    <option value="medium">1,000 - 10,000 followers/contacts</option>
+                    <option value="large">10,000 - 50,000 followers/contacts</option>
+                    <option value="xlarge">50,000+ followers/contacts</option>
+                </select>
+
+                <label for="affiliateMotivation">Why do you want to join our affiliate program? *</label>
+                <textarea id="affiliateMotivation" name="motivation" rows="4" required placeholder="Tell us about your motivation and how you plan to promote Gastro Pulse..."></textarea>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="hideForms()">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">GP</div>
+                        <span class="logo-text">Gastro Pulse</span>
+                    </div>
+                    <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="casual-craving.html">Casual Craving</a></li>
+                        <li><a href="health-centric.html">Health Centric</a></li>
+                        <li><a href="nutritional-meals.html">Nutritional Meals</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+
+    <script>
+        // Initialize page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            
+            // Set up form submission handler
+            const form = document.getElementById('affiliateApplicationForm');
+            form.addEventListener('submit', handleAffiliateApplication);
+        });
+
+        // ===== Affiliate Form Control =====
+        function showAffiliateForm() {
+            document.getElementById('affiliateBox').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('affiliateForm').style.display = 'block';
+            
+            // Scroll to form
+            document.getElementById('affiliateForm').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function hideForms() {
+            document.getElementById('affiliateBox').style.display = 'block';
+            document.getElementById('affiliateForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('affiliateApplicationForm').reset();
+        }
+
+        function handleAffiliateApplication(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const applicationData = {
+                type: 'affiliate',
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                platform: formData.get('platform'),
+                audience: formData.get('audience') || 'Not specified',
+                motivation: formData.get('motivation'),
+                appliedAt: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // Store application data
+            try {
+                const applications = JSON.parse(localStorage.getItem('gastropulse_applications') || '[]');
+                applications.push(applicationData);
+                localStorage.setItem('gastropulse_applications', JSON.stringify(applications));
+                
+                // Show success message
+                document.getElementById('affiliateForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                e.target.reset();
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                
+                // Auto-hide success message after 10 seconds
+                setTimeout(() => {
+                    hideForms();
+                }, 10000);
+                
+            } catch (error) {
+                console.error('Error saving application:', error);
+                if (window.GastroPulse && window.GastroPulse.showAlert) {
+                    window.GastroPulse.showAlert('Error submitting application. Please try again.', 'error');
+                } else {
+                    alert('Error submitting application. Please try again.');
+                }
+            }
+        }
+
+        // ===== UI Update Function (consistent with other modules) =====
+        function updateUI() {
+            if (window.GastroPulse) {
+                const currentUser = window.GastroPulse.currentUser();
+                const loginLink = document.getElementById('loginLink');
+                const signupLink = document.getElementById('signupLink');
+                const logoutLink = document.getElementById('logoutLink');
+                const userInfo = document.getElementById('userInfo');
+                const userName = document.getElementById('userName');
+                
+                if (currentUser) {
+                    // User is logged in
+                    loginLink.style.display = 'none';
+                    signupLink.style.display = 'none';
+                    logoutLink.style.display = 'inline-block';
+                    userInfo.style.display = 'inline-block';
+                    userName.textContent = `Hello, ${currentUser.name}`;
+                } else {
+                    // User is not logged in
+                    loginLink.style.display = 'inline-block';
+                    signupLink.style.display = 'inline-block';
+                    logoutLink.style.display = 'none';
+                    userInfo.style.display = 'none';
+                }
+
+                // Update cart count
+                const cartCount = document.getElementById('cartCount');
+                cartCount.textContent = window.GastroPulse.getCartItemCount();
+
+                // Set up logout handler
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.GastroPulse.logout();
+                });
+            }
+        }
+
+        // Listen for login state changes
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'gastropulse_user' || e.key === 'gastropulse_cart') {
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>

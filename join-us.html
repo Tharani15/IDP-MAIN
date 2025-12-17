@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Join Us - Gastro Pulse</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">GP</div>
+                    <span class="logo-text">Gastro Pulse</span>
+                </div>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact Us</a></li>
+                    <li class="auth-links">
+                        <a href="auth.html" id="loginLink">Login</a>
+                        <a href="auth.html" id="signupLink">Sign Up</a>
+                        <a href="#" id="logoutLink" style="display: none;">Logout</a>
+                    </li>
+                    <li class="user-info" id="userInfo" style="display: none;">
+                        <span id="userName"></span>
+                    </li>
+                    <li class="cart-icon">
+                        <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Join Our Community</h1>
+            <p>Become part of the Gastro Pulse family and start your journey with us</p>
+        </div>
+    </section>
+
+    <!-- Join Options -->
+    <section class="page-content">
+        <div class="container">
+            <div class="join-options">
+                <div class="join-card">
+                    <div class="join-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Join as Cook</h3>
+                    <p>Share your culinary passion and earn money by cooking delicious meals for our community. Turn your kitchen into a source of income.</p>
+                    <div class="benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Flexible working hours</li>
+                            <li>Earn up to ₹30,000/month</li>
+                            <li>Free marketing support</li>
+                            <li>Training and certification</li>
+                            <li>Direct customer feedback</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="showCookForm()">Apply as Cook</button>
+                </div>
+
+                <div class="join-card">
+                    <div class="join-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <h3>Join as Delivery Partner</h3>
+                    <p>Be the bridge between our cooks and customers. Deliver happiness and earn good money with flexible schedules.</p>
+                    <div class="benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Choose your own hours</li>
+                            <li>Earn up to ₹25,000/month</li>
+                            <li>Fuel allowance provided</li>
+                            <li>Insurance coverage</li>
+                            <li>Weekly payouts</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="showDeliveryForm()">Apply as Delivery Partner</button>
+                </div>
+            </div>
+
+            <!-- Cook Application Form -->
+            <div class="application-form" id="cookForm" style="display: none;">
+                <div class="form-container">
+                    <h2>Cook Application Form</h2>
+                    <form id="cookApplicationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cookName">Full Name</label>
+                                <input type="text" id="cookName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cookEmail">Email</label>
+                                <input type="email" id="cookEmail" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cookPhone">Phone Number</label>
+                                <input type="tel" id="cookPhone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cookAge">Age</label>
+                                <input type="number" id="cookAge" name="age" min="18" max="65" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cookAddress">Complete Address</label>
+                            <textarea id="cookAddress" name="address" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cookExperience">Cooking Experience (Years)</label>
+                            <select id="cookExperience" name="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="0-1">0-1 Years</option>
+                                <option value="1-3">1-3 Years</option>
+                                <option value="3-5">3-5 Years</option>
+                                <option value="5-10">5-10 Years</option>
+                                <option value="10+">10+ Years</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cuisine Specialties (Select all that apply)</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="cuisines" value="indian">
+                                    <span>Indian</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="cuisines" value="chinese">
+                                    <span>Chinese</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="cuisines" value="continental">
+                                    <span>Continental</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="cuisines" value="italian">
+                                    <span>Italian</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="cuisines" value="south-indian">
+                                    <span>South Indian</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="cuisines" value="north-indian">
+                                    <span>North Indian</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cookCapacity">Daily Cooking Capacity (Number of meals)</label>
+                            <select id="cookCapacity" name="capacity" required>
+                                <option value="">Select Capacity</option>
+                                <option value="10-20">10-20 meals</option>
+                                <option value="20-50">20-50 meals</option>
+                                <option value="50-100">50-100 meals</option>
+                                <option value="100+">100+ meals</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cookAvailability">Availability</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="availability" value="breakfast">
+                                    <span>Breakfast (6 AM - 10 AM)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="availability" value="lunch">
+                                    <span>Lunch (11 AM - 3 PM)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="availability" value="dinner">
+                                    <span>Dinner (6 PM - 10 PM)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cookMotivation">Why do you want to join Gastro Pulse?</label>
+                            <textarea id="cookMotivation" name="motivation" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="hideForms()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delivery Partner Application Form -->
+            <div class="application-form" id="deliveryForm" style="display: none;">
+                <div class="form-container">
+                    <h2>Delivery Partner Application Form</h2>
+                    <form id="deliveryApplicationForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryName">Full Name</label>
+                                <input type="text" id="deliveryName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryEmail">Email</label>
+                                <input type="email" id="deliveryEmail" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="deliveryPhone">Phone Number</label>
+                                <input type="tel" id="deliveryPhone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryAge">Age</label>
+                                <input type="number" id="deliveryAge" name="age" min="18" max="60" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryAddress">Complete Address</label>
+                            <textarea id="deliveryAddress" name="address" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="vehicleType">Vehicle Type</label>
+                            <select id="vehicleType" name="vehicleType" required>
+                                <option value="">Select Vehicle</option>
+                                <option value="motorcycle">Motorcycle</option>
+                                <option value="scooter">Scooter</option>
+                                <option value="bicycle">Bicycle</option>
+                                <option value="car">Car</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="licenseNumber">Driving License Number</label>
+                                <input type="text" id="licenseNumber" name="licenseNumber" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleNumber">Vehicle Registration Number</label>
+                                <input type="text" id="vehicleNumber" name="vehicleNumber" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryExperience">Delivery Experience</label>
+                            <select id="deliveryExperience" name="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="no-experience">No Experience</option>
+                                <option value="0-1">0-1 Years</option>
+                                <option value="1-3">1-3 Years</option>
+                                <option value="3-5">3-5 Years</option>
+                                <option value="5+">5+ Years</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Working Hours</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingHours" value="morning">
+                                    <span>Morning (8 AM - 12 PM)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingHours" value="afternoon">
+                                    <span>Afternoon (12 PM - 4 PM)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingHours" value="evening">
+                                    <span>Evening (4 PM - 8 PM)</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingHours" value="night">
+                                    <span>Night (8 PM - 12 AM)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Working Days</label>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="monday">
+                                    <span>Monday</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="tuesday">
+                                    <span>Tuesday</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="wednesday">
+                                    <span>Wednesday</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="thursday">
+                                    <span>Thursday</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="friday">
+                                    <span>Friday</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="saturday">
+                                    <span>Saturday</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="workingDays" value="sunday">
+                                    <span>Sunday</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryAreas">Preferred Delivery Areas</label>
+                            <textarea id="deliveryAreas" name="deliveryAreas" rows="3" 
+                                placeholder="List the areas where you prefer to deliver..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deliveryMotivation">Why do you want to join as a delivery partner?</label>
+                            <textarea id="deliveryMotivation" name="motivation" rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="hideForms()">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <div class="logo-icon">GP</div>
+                        <span class="logo-text">Gastro Pulse</span>
+                    </div>
+                    <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="casual-craving.html">Casual Craving</a></li>
+                        <li><a href="health-centric.html">Health Centric</a></li>
+                        <li><a href="nutritional.html">Nutritional</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUI();
+            
+            // Form submissions
+            document.getElementById('cookApplicationForm').addEventListener('submit', handleCookApplication);
+            document.getElementById('deliveryApplicationForm').addEventListener('submit', handleDeliveryApplication);
+        });
+
+        function showCookForm() {
+            document.querySelector('.join-options').style.display = 'none';
+            document.getElementById('cookForm').style.display = 'block';
+            document.getElementById('deliveryForm').style.display = 'none';
+        }
+
+        function showDeliveryForm() {
+            document.querySelector('.join-options').style.display = 'none';
+            document.getElementById('cookForm').style.display = 'none';
+            document.getElementById('deliveryForm').style.display = 'block';
+        }
+
+        function hideForms() {
+            document.querySelector('.join-options').style.display = 'grid';
+            document.getElementById('cookForm').style.display = 'none';
+            document.getElementById('deliveryForm').style.display = 'none';
+        }
+
+        function handleCookApplication(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const applicationData = {
+                type: 'cook',
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                age: formData.get('age'),
+                address: formData.get('address'),
+                experience: formData.get('experience'),
+                cuisines: formData.getAll('cuisines'),
+                capacity: formData.get('capacity'),
+                availability: formData.getAll('availability'),
+                motivation: formData.get('motivation'),
+                appliedAt: new Date().toISOString()
+            };
+            
+            // Save application (in real app, this would be sent to server)
+            const applications = JSON.parse(localStorage.getItem('gastropulse_applications') || '[]');
+            applications.push(applicationData);
+            localStorage.setItem('gastropulse_applications', JSON.stringify(applications));
+            
+            window.GastroPulse.showAlert('Cook application submitted successfully! We will contact you within 2-3 business days.', 'success');
+            
+            // Reset form and hide
+            e.target.reset();
+            hideForms();
+        }
+
+        function handleDeliveryApplication(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const applicationData = {
+                type: 'delivery',
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                age: formData.get('age'),
+                address: formData.get('address'),
+                vehicleType: formData.get('vehicleType'),
+                licenseNumber: formData.get('licenseNumber'),
+                vehicleNumber: formData.get('vehicleNumber'),
+                experience: formData.get('experience'),
+                workingHours: formData.getAll('workingHours'),
+                workingDays: formData.getAll('workingDays'),
+                deliveryAreas: formData.get('deliveryAreas'),
+                motivation: formData.get('motivation'),
+                appliedAt: new Date().toISOString()
+            };
+            
+            // Save application (in real app, this would be sent to server)
+            const applications = JSON.parse(localStorage.getItem('gastropulse_applications') || '[]');
+            applications.push(applicationData);
+            localStorage.setItem('gastropulse_applications', JSON.stringify(applications));
+            
+            window.GastroPulse.showAlert('Delivery partner application submitted successfully! We will contact you within 2-3 business days.', 'success');
+            
+            // Reset form and hide
+            e.target.reset();
+            hideForms();
+        }
+
+        function updateUI() {
+            if (window.GastroPulse) {
+                const currentUser = window.GastroPulse.currentUser();
+                const loginLink = document.getElementById('loginLink');
+                const signupLink = document.getElementById('signupLink');
+                const logoutLink = document.getElementById('logoutLink');
+                const userInfo = document.getElementById('userInfo');
+                const userName = document.getElementById('userName');
+                
+                if (currentUser) {
+                    loginLink.style.display = 'none';
+                    signupLink.style.display = 'none';
+                    logoutLink.style.display = 'inline-block';
+                    userInfo.style.display = 'inline-block';
+                    userName.textContent = `Hello, ${currentUser.name}`;
+                }
+
+                const cartCount = document.getElementById('cartCount');
+                cartCount.textContent = window.GastroPulse.getCartItemCount();
+
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.GastroPulse.logout();
+                });
+            }
+        }
+    </script>
+
+    <style>
+        .join-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .join-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .join-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .join-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #ff7f50, #ff6347);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .join-card h3 {
+            font-size: 2rem;
+            color: #2d5a27;
+            margin-bottom: 1.5rem;
+        }
+
+        .join-card > p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .benefits {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .benefits h4 {
+            color: #2d5a27;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .benefits li {
+            padding: 0.5rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ff7f50;
+            font-weight: bold;
+        }
+
+        .application-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .join-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+
+</html>

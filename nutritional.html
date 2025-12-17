@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <title>Nutritional Meals - Gastro Pulse</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="nav-brand">
+        <div class="logo">
+          <div class="logo-icon">GP</div>
+          <span class="logo-text">Gastro Pulse</span>
+        </div>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          <li class="auth-links">
+            <a href="auth.html" id="loginLink">Login</a>
+            <a href="auth.html" id="signupLink">Sign Up</a>
+            <a href="#" id="logoutLink" style="display: none;">Logout</a>
+          </li>
+          <li class="user-info" id="userInfo" style="display: none;">
+            <span id="userName"></span>
+          </li>
+          <li class="cart-icon">
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cartCount">0</span></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Nutritional Meals</h1>
+      <p>Get personalized nutrition recommendations based on your lifestyle and goals</p>
+    </div>
+  </section>
+
+  <!-- Page Content -->
+  <section class="page-content">
+    <div class="container">
+      <div class="nutrition-form-container">
+        <h2>Personalized Nutrition Selection</h2>
+        <p>Please select your dietary preferences and activity details to get meal recommendations.</p>
+
+        <form id="nutrition-form">
+          <div class="form-group">
+            <label for="dietaryPreferences">Dietary Preferences:</label>
+            <select id="dietaryPreferences" name="dietaryPreferences" required>
+              <option value="">Select your dietary preference</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="vegan">Vegan</option>
+              <option value="non-vegetarian">Non-Vegetarian</option>
+              <option value="gluten-free">Gluten-Free</option>
+              <option value="keto">Keto</option>
+              <option value="low-carb">Low-Carb</option>
+              <option value="paleo">Paleo</option>
+              <option value="mediterranean">Mediterranean</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mealTiming">Meal Timing:</label>
+            <select id="mealTiming" name="mealTiming" required>
+              <option value="">Select meal timing</option>
+              <option value="pre-workout">Pre-Workout</option>
+              <option value="post-workout">Post-Workout</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snack">Snack</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="calorieGoal">Calorie Goal:</label>
+            <select id="calorieGoal" name="calorieGoal">
+              <option value="">Select calorie goal</option>
+              <option value="weight-loss">Weight Loss (1200-1500 cal)</option>
+              <option value="maintenance">Maintenance (1500-2000 cal)</option>
+              <option value="weight-gain">Weight Gain (2000-2500 cal)</option>
+              <option value="muscle-building">Muscle Building (2500+ cal)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="activityLevel">Activity Level:</label>
+            <select id="activityLevel" name="activityLevel">
+              <option value="">Select activity level</option>
+              <option value="sedentary">Sedentary (Office work, minimal exercise)</option>
+              <option value="light">Light Activity (Light exercise 1-3 days/week)</option>
+              <option value="moderate">Moderate Activity (Moderate exercise 3-5 days/week)</option>
+              <option value="active">Active (Heavy exercise 6-7 days/week)</option>
+              <option value="very-active">Very Active (Physical job + exercise)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Get Meal Suggestions</button>
+        </form>
+      </div>
+
+      <!-- Recommendations -->
+      <div id="nutrition-recommendations" class="meal-recommendations" style="display: none;">
+        <h2>Recommended Nutritional Meals</h2>
+        <div class="recommendations-header">
+          <p id="recommendation-summary"></p>
+        </div>
+        <div id="nutrition-grid" class="card-grid"></div>
+        <div class="text-center" style="margin-top: 2rem;">
+          <button class="btn btn-secondary" onclick="resetNutritionForm()">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <div class="logo-icon">GP</div>
+            <span class="logo-text">Gastro Pulse</span>
+          </div>
+          <p>Your ultimate food companion for healthy, nutritious, and delicious meals.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="health-centric.html">Health Centric</a></li>
+            <li><a href="casual-craving.html">Casual Craving</a></li>
+            <li><a href="join-us.html">Join Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Gastro Pulse. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+
+  <script>
+    // Comprehensive meal database
+    const mealDatabase = {
+      vegetarian: {
+        breakfast: [
+          { name: "Quinoa Breakfast Bowl", desc: "Protein-rich quinoa with fresh fruits and nuts", price: 180, calories: 350, protein: "12g", image: images/quino.jpg },
+          { name: "Greek Yogurt Parfait", desc: "Low-fat yogurt with berries and granola", price: 150, calories: 280, protein: "15g" },
+          { name: "Avocado Toast", desc: "Whole grain bread with smashed avocado and seeds", price: 160, calories: 320, protein: "8g" },
+          { name: "Oatmeal Power Bowl", desc: "Steel-cut oats with banana and almond butter", price: 140, calories: 380, protein: "10g" }
+        ],
+        lunch: [
+          { name: "Mediterranean Chickpea Salad", desc: "Protein-packed chickpeas with fresh vegetables", price: 220, calories: 420, protein: "18g" },
+          { name: "Quinoa Buddha Bowl", desc: "Complete protein bowl with roasted vegetables", price: 250, calories: 480, protein: "20g" },
+          { name: "Lentil Curry Bowl", desc: "Spiced lentils with brown rice", price: 200, calories: 450, protein: "22g" },
+          { name: "Paneer Tikka Wrap", desc: "Grilled paneer with vegetables in whole wheat wrap", price: 180, calories: 380, protein: "25g" }
+        ],
+        dinner: [
+          { name: "Stuffed Bell Peppers", desc: "Quinoa and vegetable stuffed peppers", price: 240, calories: 350, protein: "15g" },
+          { name: "Eggplant Parmesan", desc: "Baked eggplant with marinara and cheese", price: 260, calories: 420, protein: "18g" },
+          { name: "Vegetable Stir-fry", desc: "Mixed vegetables with tofu and brown rice", price: 220, calories: 380, protein: "20g" },
+          { name: "Mushroom Risotto", desc: "Creamy arborio rice with mixed mushrooms", price: 280, calories: 450, protein: "12g" }
+        ],
+        snack: [
+          { name: "Hummus & Veggie Plate", desc: "Fresh vegetables with protein-rich hummus", price: 120, calories: 180, protein: "8g" },
+          { name: "Mixed Nuts & Dried Fruits", desc: "Energy-dense trail mix", price: 100, calories: 220, protein: "6g" },
+          { name: "Protein Smoothie", desc: "Plant-based protein with fruits", price: 140, calories: 250, protein: "20g" }
+        ],
+        "pre-workout": [
+          { name: "Banana Oat Energy Bar", desc: "Natural energy from oats and banana", price: 80, calories: 180, protein: "4g" },
+          { name: "Green Smoothie", desc: "Spinach, banana, and plant protein", price: 120, calories: 200, protein: "15g" }
+        ],
+        "post-workout": [
+          { name: "Recovery Protein Bowl", desc: "Plant protein with quinoa and berries", price: 180, calories: 320, protein: "25g" },
+          { name: "Chocolate Protein Smoothie", desc: "Post-workout recovery drink", price: 150, calories: 280, protein: "22g" }
+        ]
+      },
+      vegan: {
+        breakfast: [
+          { name: "Chia Pudding Bowl", desc: "Chia seeds with almond milk and fruits", price: 160, calories: 300, protein: "10g" },
+          { name: "Tofu Scramble", desc: "Seasoned tofu with vegetables", price: 180, calories: 320, protein: "18g" },
+          { name: "Smoothie Bowl", desc: "Acai bowl with plant-based toppings", price: 200, calories: 350, protein: "12g" }
+        ],
+        lunch: [
+          { name: "Buddha Bowl", desc: "Quinoa, roasted vegetables, and tahini", price: 240, calories: 450, protein: "16g" },
+          { name: "Lentil Soup", desc: "Hearty red lentil soup with vegetables", price: 180, calories: 380, protein: "20g" },
+          { name: "Falafel Salad", desc: "Homemade falafel with mixed greens", price: 220, calories: 420, protein: "18g" }
+        ],
+        dinner: [
+          { name: "Jackfruit Curry", desc: "Spiced jackfruit with coconut milk", price: 260, calories: 400, protein: "15g" },
+          { name: "Stuffed Portobello", desc: "Mushrooms stuffed with quinoa and vegetables", price: 240, calories: 350, protein: "14g" },
+          { name: "Vegetable Pad Thai", desc: "Rice noodles with tofu and vegetables", price: 250, calories: 480, protein: "20g" }
+        ],
+        snack: [
+          { name: "Energy Balls", desc: "Dates, nuts, and seeds energy bites", price: 100, calories: 150, protein: "5g" },
+          { name: "Roasted Chickpeas", desc: "Crunchy spiced chickpeas", price: 80, calories: 120, protein: "6g" }
+        ],
+        "pre-workout": [
+          { name: "Date & Almond Bar", desc: "Natural energy from dates and almonds", price: 90, calories: 160, protein: "4g" }
+        ],
+        "post-workout": [
+          { name: "Plant Protein Shake", desc: "Pea protein with banana and berries", price: 160, calories: 280, protein: "24g" }
+        ]
+      },
+      "non-vegetarian": {
+        breakfast: [
+          { name: "Protein Scrambled Eggs", desc: "Eggs with spinach and cheese", price: 160, calories: 320, protein: "22g" },
+          { name: "Chicken Sausage Bowl", desc: "Lean chicken sausage with vegetables", price: 200, calories: 380, protein: "28g" },
+          { name: "Salmon Avocado Toast", desc: "Smoked salmon on whole grain bread", price: 280, calories: 420, protein: "25g" }
+        ],
+        lunch: [
+          { name: "Grilled Chicken Salad", desc: "Lean chicken breast with mixed greens", price: 280, calories: 450, protein: "35g" },
+          { name: "Fish Curry Bowl", desc: "Spiced fish with brown rice", price: 320, calories: 480, protein: "32g" },
+          { name: "Turkey Wrap", desc: "Lean turkey with vegetables in whole wheat wrap", price: 240, calories: 380, protein: "28g" },
+          { name: "Chicken Tikka Bowl", desc: "Grilled chicken with quinoa and vegetables", price: 300, calories: 520, protein: "40g" }
+        ],
+        dinner: [
+          { name: "Baked Salmon", desc: "Omega-3 rich salmon with roasted vegetables", price: 380, calories: 450, protein: "35g" },
+          { name: "Grilled Chicken Breast", desc: "Lean protein with sweet potato", price: 320, calories: 420, protein: "38g" },
+          { name: "Fish Tacos", desc: "Grilled fish with cabbage slaw", price: 280, calories: 380, protein: "30g" },
+          { name: "Lean Beef Stir-fry", desc: "Grass-fed beef with mixed vegetables", price: 350, calories: 480, protein: "35g" }
+        ],
+        snack: [
+          { name: "Hard-boiled Eggs", desc: "Perfect protein snack", price: 60, calories: 140, protein: "12g" },
+          { name: "Chicken Jerky", desc: "High-protein, low-fat snack", price: 120, calories: 80, protein: "15g" },
+          { name: "Tuna Salad Cup", desc: "Light tuna with vegetables", price: 140, calories: 160, protein: "20g" }
+        ],
+        "pre-workout": [
+          { name: "Protein Bar", desc: "Whey protein bar with natural ingredients", price: 120, calories: 200, protein: "20g" }
+        ],
+        "post-workout": [
+          { name: "Whey Protein Shake", desc: "Fast-absorbing protein for recovery", price: 180, calories: 250, protein: "30g" },
+          { name: "Chicken & Rice Bowl", desc: "Post-workout muscle recovery meal", price: 250, calories: 450, protein: "35g" }
+        ]
+      },
+      "gluten-free": {
+        breakfast: [
+          { name: "GF Quinoa Porridge", desc: "Gluten-free quinoa with almond milk", price: 180, calories: 320, protein: "12g" },
+          { name: "Rice Cake Stack", desc: "Brown rice cakes with avocado", price: 140, calories: 280, protein: "8g" }
+        ],
+        lunch: [
+          { name: "GF Buddha Bowl", desc: "Quinoa bowl with roasted vegetables", price: 260, calories: 450, protein: "18g" },
+          { name: "Rice Noodle Soup", desc: "Vietnamese-style pho with vegetables", price: 220, calories: 380, protein: "15g" }
+        ],
+        dinner: [
+          { name: "Zucchini Noodles", desc: "Spiralized zucchini with marinara", price: 200, calories: 280, protein: "12g" },
+          { name: "Cauliflower Rice Bowl", desc: "Cauliflower rice with protein", price: 240, calories: 350, protein: "20g" }
+        ],
+        snack: [
+          { name: "Rice Crackers & Hummus", desc: "Gluten-free crackers with dip", price: 100, calories: 150, protein: "6g" }
+        ]
+      },
+      keto: {
+        breakfast: [
+          { name: "Keto Avocado Bowl", desc: "High-fat, low-carb breakfast", price: 200, calories: 450, protein: "15g" },
+          { name: "Bulletproof Coffee", desc: "Coffee with MCT oil and butter", price: 120, calories: 300, protein: "2g" }
+        ],
+        lunch: [
+          { name: "Keto Caesar Salad", desc: "High-fat salad with parmesan", price: 240, calories: 380, protein: "20g" },
+          { name: "Cauliflower Mac & Cheese", desc: "Low-carb comfort food", price: 220, calories: 420, protein: "18g" }
+        ],
+        dinner: [
+          { name: "Keto Salmon", desc: "Fatty fish with asparagus", price: 350, calories: 500, protein: "35g" },
+          { name: "Zucchini Lasagna", desc: "Low-carb lasagna alternative", price: 280, calories: 450, protein: "25g" }
+        ],
+        snack: [
+          { name: "Keto Fat Bombs", desc: "High-fat energy bites", price: 80, calories: 180, protein: "3g" }
+        ]
+      },
+      "low-carb": {
+        breakfast: [
+          { name: "Veggie Omelet", desc: "Eggs with low-carb vegetables", price: 160, calories: 280, protein: "20g" },
+          { name: "Greek Yogurt Bowl", desc: "High-protein, low-carb yogurt", price: 140, calories: 200, protein: "18g" }
+        ],
+        lunch: [
+          { name: "Lettuce Wrap Tacos", desc: "Protein wrapped in lettuce", price: 200, calories: 320, protein: "25g" },
+          { name: "Cauliflower Soup", desc: "Creamy low-carb soup", price: 160, calories: 180, protein: "8g" }
+        ],
+        dinner: [
+          { name: "Grilled Protein & Veggies", desc: "Simple, clean eating", price: 280, calories: 380, protein: "32g" },
+          { name: "Shirataki Noodle Bowl", desc: "Zero-carb noodles with sauce", price: 200, calories: 150, protein: "15g" }
+        ]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      updateUI();
+
+      const form = document.getElementById('nutrition-form');
+      form.addEventListener('submit', handleNutritionForm);
+    });
+
+    function handleNutritionForm(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const preferences = Object.fromEntries(formData.entries());
+
+      if (!preferences.dietaryPreferences || !preferences.mealTiming) {
+        window.GastroPulse.showAlert('Please fill in all required fields.', 'error');
+        return;
+      }
+
+      generateNutritionalMeals(preferences);
+    }
+
+    function generateNutritionalMeals(preferences) {
+      const { dietaryPreferences, mealTiming, calorieGoal, activityLevel } = preferences;
+      
+      // Get meals based on dietary preference and meal timing
+      let availableMeals = [];
+      
+      if (mealDatabase[dietaryPreferences] && mealDatabase[dietaryPreferences][mealTiming]) {
+        availableMeals = [...mealDatabase[dietaryPreferences][mealTiming]];
+      } else {
+        // Fallback to vegetarian if specific diet not found
+        availableMeals = mealDatabase.vegetarian[mealTiming] || mealDatabase.vegetarian.lunch;
+      }
+
+      // Filter based on calorie goal if specified
+      if (calorieGoal) {
+        availableMeals = filterByCalorieGoal(availableMeals, calorieGoal);
+      }
+
+      // Shuffle and select 3-4 meals
+      const shuffled = availableMeals.sort(() => 0.5 - Math.random());
+      const selectedMeals = shuffled.slice(0, Math.min(4, shuffled.length));
+
+      if (selectedMeals.length === 0) {
+        window.GastroPulse.showAlert('No meals found for your preferences. Please try different options.', 'error');
+        return;
+      }
+
+      displayMealRecommendations(selectedMeals, preferences);
+    }
+
+    function filterByCalorieGoal(meals, calorieGoal) {
+      const calorieRanges = {
+        'weight-loss': { min: 0, max: 400 },
+        'maintenance': { min: 300, max: 500 },
+        'weight-gain': { min: 400, max: 600 },
+        'muscle-building': { min: 450, max: 700 }
+      };
+
+      const range = calorieRanges[calorieGoal];
+      if (!range) return meals;
+
+      return meals.filter(meal => meal.calories >= range.min && meal.calories <= range.max);
+    }
+
+    function displayMealRecommendations(meals, preferences) {
+      const grid = document.getElementById('nutrition-grid');
+      const summary = document.getElementById('recommendation-summary');
+      
+      // Create summary text
+      const dietType = preferences.dietaryPreferences.replace('-', ' ').toUpperCase();
+      const mealTime = preferences.mealTiming.replace('-', ' ').toUpperCase();
+      const goalText = preferences.calorieGoal ? ` for ${preferences.calorieGoal.replace('-', ' ').toUpperCase()}` : '';
+      
+      summary.innerHTML = `Showing ${dietType} ${mealTime} options${goalText}. All meals are nutritionally balanced and tailored to your preferences.`;
+
+      grid.innerHTML = meals.map(meal => `
+        <div class="card meal-card">
+          <div class="card-content">
+            <h3>${meal.name}</h3>
+            <p class="meal-description">${meal.desc}</p>
+            <div class="nutrition-info">
+              <span class="calories">${meal.calories} cal</span>
+              <span class="protein">${meal.protein} protein</span>
+            </div>
+            <div class="card-price">₹${meal.price}</div>
+            <button class="btn btn-primary" onclick="addNutritionMealToCart('${meal.name}', ${meal.price}, '${meal.desc}', '${meal.calories}', '${meal.protein}')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('nutrition-recommendations').style.display = 'block';
+      document.querySelector('.nutrition-form-container').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function addNutritionMealToCart(name, price, description, calories, protein) {
+      const cartItem = {
+        id: `nutrition_${Date.now()}`,
+        name,
+        price,
+        description: `${description} (${calories} cal, ${protein} protein)`,
+        category: 'nutritional',
+        company: 'Gastro Pulse Nutrition'
+      };
+      window.GastroPulse.addToCart(cartItem);
+    }
+
+    function resetNutritionForm() {
+      document.getElementById('nutrition-recommendations').style.display = 'none';
+      document.getElementById('nutrition-form').reset();
+    }
+
+    function updateUI() {
+      if (window.GastroPulse) {
+        const currentUser = window.GastroPulse.currentUser();
+        const loginLink = document.getElementById('loginLink');
+        const signupLink = document.getElementById('signupLink');
+        const logoutLink = document.getElementById('logoutLink');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+
+        if (currentUser) {
+          loginLink.style.display = 'none';
+          signupLink.style.display = 'none';
+          logoutLink.style.display = 'inline-block';
+          userInfo.style.display = 'inline-block';
+          userName.textContent = `Hello, ${currentUser.name}`;
+        }
+
+        const cartCount = document.getElementById('cartCount');
+        cartCount.textContent = window.GastroPulse.getCartItemCount();
+
+        logoutLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.GastroPulse.logout();
+        });
+      }
+    }
+  </script>
+
+  <style>
+    .nutrition-form-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      transition: border-color 0.3s ease;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #2d5a27;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2d5a27, #367a34);
+      color: #fff;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #367a34, #2d5a27);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(45, 90, 39, 0.3);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: #fff;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+    }
+
+    .meal-recommendations {
+      margin-top: 3rem;
+    }
+
+    .recommendations-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .recommendations-header p {
+      color: #495057;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .meal-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid #e1e5e9;
+    }
+
+    .meal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .meal-card h3 {
+      color: #2d5a27;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .meal-description {
+      color: #666;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .nutrition-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+    }
+
+    .calories, .protein {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #495057;
+    }
+
+    .calories {
+      color: #e74c3c;
+    }
+
+    .protein {
+      color: #3498db;
+    }
+
+    .card-price {
+      color: #2d5a27;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin: 1rem 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #2d5a27, #367a34);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .page-content {
+      padding: 4rem 0;
+      background: #f8f9fa;
+    }
+
+    @media (max-width: 768px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .nutrition-form-container {
+        margin: 1rem;
+        padding: 1.5rem;
+      }
+      
+      .page-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</body>
+
+</html>
